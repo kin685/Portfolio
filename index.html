@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreii | Gamer & Dreamer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      background-image: url('your-background.jpg'); /* Replace with your image */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    nav.navbar {
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 3;
+    }
+
+    .nav-link {
+      color: white !important;
+      margin-right: 15px;
+    }
+
+    .nav-link:hover {
+      color: #dc3545 !important;
+    }
+
+    
+    .navbar-nav .nav-link.active {
+      color: #ffcc00 !important; /* golden color */
+      font-weight: bold;
+      border-bottom: 2px solid #ffcc00; /* optional underline */
+      transition: all 0.3s ease;
+    }
+
+    /* Light Theme Overrides */
+    body.light-theme {
+      background-color: #f8f9fa;
+      background-image: none;
+      color: #212529;
+    }
+
+    body.light-theme .navbar {
+      background-color: #ffffff !important;
+    }
+
+    body.light-theme .nav-link {
+      color: #212529 !important;
+    }
+
+    body.light-theme .nav-link:hover {
+      color: #dc3545 !important;
+    }
+
+    body.light-theme .navbar-brand {
+      color: #212529 !important;
+    }
+
+    body.light-theme .skill-card .card-front,
+    body.light-theme .skill-card .card-back {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 0 10px #ccc;
+    }
+
+    body.light-theme .skill-card .card-back {
+      background: #ffc107;
+    }
+
+    body.light-theme .container {
+      background: rgba(255, 255, 255, 0.8) !important;
+      color: #212529;
+    }
+
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .hero-text span {
+      color: #dc3545;
+    }
+
+    .hero-text p {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      max-width: 500px;
+    }
+
+    .social-icons a {
+      font-size: 1.5rem;
+      margin-right: 15px;
+      color: white;
+    }
+
+    .social-icons a:hover {
+      color: #dc3545;
+    }
+
+    .follow-btn {
+      margin-top: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-image img {
+      max-height: 400px;
+      border-radius: 10px;
+    }
+
+    .typewriter {
+      overflow: hidden;
+      border-right: 2px solid #dc3545;
+      white-space: nowrap;
+      animation: typing 3s steps(30, end), blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Scroll Progress Bar */
+    #scrollBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      background: #dc3545;
+      width: 0%;
+      z-index: 9999;
+    }
+
+    #about-me .container {
+      background: rgba(0, 0, 0, 0.6); /* Semi-transparent overlay for readability */
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    #about-me h2 {
+      color: #dc3545; /* Your red accent color */
+      margin-bottom: 1.5rem;
+    }
+
+    #about-me p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin: 0 auto;
+      max-width: 700px;
+    }
+
+    .about-me img {
+      border: 3px solid #dc3545;
+      transition: transform 0.3s ease;
+    }
+
+    .about-me img:hover {
+      transform: scale(1.05);
+    }
+
+    #custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 15px;
+      height: 15px;
+      background: #dc3545;
+      border-radius: 50%;
+      pointer-events: none; /* So it doesn’t block clicks */
+      box-shadow: 0 0 8px 2px #dc3545;
+      transform: translate(-50%, -50%);
+      transition: background 0.2s ease, transform 0.15s ease;
+      z-index: 9999;
+    }
+
+/* Optional: change size or glow on click or hover */
+#custom-cursor.click-effect {
+  transform: translate(-50%, -50%) scale(1.5);
+  background: #ff4d6d;
+  box-shadow: 0 0 15px 5px #ff4d6d;
+}
+
+
+    /* Music Toggle */
+    .music-toggle {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 999;
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      box-shadow: 0 0 10px #dc3545;
+      transition: background 0.3s ease;
+    }
+
+    .music-toggle:hover {
+      background-color: #ff4d6d;
+    }
+
+    /* Particle Background */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* Skill Cards */
+    .skill-section {
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .skill-card {
+      width: 200px;
+      height: 120px;
+      perspective: 1000px;
+      position: relative;
+      margin: 10px;
+    }
+
+    .skill-card .card-front,
+    .skill-card .card-back {
+      width: 100%;
+      height: 100%;
+      background: #111;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      backface-visibility: hidden;
+      position: absolute;
+      transition: transform 0.6s;
+      box-shadow: 0 0 15px #dc3545;
+    }
+
+    .skill-card .card-back {
+      background: #dc3545;
+      transform: rotateY(180deg);
+    }
+
+    .skill-card:hover .card-front {
+      transform: rotateY(180deg);
+    }
+
+    .skill-card:hover .card-back {
+      transform: rotateY(360deg);
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    a img {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border-radius: 8px; /* keep your rounded corners */
+    }
+
+    a img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 16px rgba(255, 62, 85, 0.5); /* pink-ish shadow */
+    } 
+  </style>
+</head>
+<body>
+  <!-- Particle Background -->
+  <div id="particles-js"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollBar"></div>
+
+  <!-- Music Toggle -->
+  <audio id="bgMusic" src="tensionado.mp3" loop></audio>
+  <button onclick="toggleMusic()" class="music-toggle">🎵 Toggle Music</button>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top px-4">
+    <a class="navbar-brand text-white fw-bold" href="#">Dreii</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <button id="themeToggle" class="btn btn-light btn-sm ms-3">☀️ / 🌙</button>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about-me">About Me</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skill-section">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skill-section">Hobbies</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container hero-content">
+      <div class="hero-image" data-aos="fade-right">
+        <img src="me.jpg" alt="King Andrei" class="img-fluid" />
+      </div>
+      <div class="hero-text text-center text-md-start" data-aos="fade-left">
+        <h1 class="typewriter">Hi, It's Drei<br><span>I'm a Gamer</span></h1>
+        <p>
+          A guy Driven by the flow of technology. Coaching and Playing is my favourite Hobby.
+        </p>
+        <div class="social-icons mt-3">
+          <a href="https://www.instagram.com/king.drei_?igsh=aWpqbjF0aG56aDZy"><i class="bi bi-instagram"></i></a>
+          <a href="https://github.com/kin685"><i class="bi bi-github"></i></a>
+          <a href="https://www.linkedin.com/in/king-andrei-carandang-01391537b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bi bi-linkedin"></i></a>
+          <a href="https://mail.google.com/mail/u/0/#inbox"><i class="bi bi-envelope"></i></a>
+        </div>
+        <button class="btn btn-danger follow-btn">Follow Me</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Section -->
+  <section class="skill-section" id="skill-section">
+    <h2 class="text-danger mb-4" data-aos="fade-up">🔥 Skills Unlocked</h2>
+    <div class="d-flex flex-wrap justify-content-center gap-4">
+      <div class="skill-card" data-aos="flip-left">
+        <div class="card-front">Front-End Wizard</div>
+        <div class="card-back">HTML, CSS, JS, Bootstrap</div>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="100">
+        <div class="card-front">UI/UX Summoner</div>
+        <div class="card-back">Wireframes, Flow, Docs</div>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="200">
+        <div class="card-front">Inventory Alchemist</div>
+        <div class="card-back">Smart Systems for Carabao Milk</div>
+      </div>
+      <div class="skill-card" data-aos="flip-left" data-aos-delay="300">
+        <div class="card-front">Motivational Bard</div>
+        <div class="card-back">Faith-driven storytelling</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hobbies Section -->
+<section class="skill-section" id="skill-section">
+  <h2 class="text-danger mb-4" data-aos="fade-up">🎮 Side Quests & Passions</h2>
+  <div class="d-flex flex-wrap justify-content-center gap-4">
+    <div class="skill-card" data-aos="zoom-in">
+      <div class="card-front">🎧 Music</div>
+      <div class="card-back">Taylor Swift, Bruno Mars, Adie, Rob Deniel</div>
+    </div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
+      <div class="card-front">🕹️ Competitive Gaming</div>
+      <div class="card-back">Where my Skills and Coaching Shines</div>
+    </div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
+      <div class="card-front">📸 Cinematic Edits</div>
+      <div class="card-back">Aesthetic and Nature Views</div>
+    </div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="300">
+      <div class="card-front">📖 Reading Manga</div>
+      <div class="card-back">To enhance my Imagination and Ideas</div>
+    </div>
+    <div class="skill-card" data-aos="zoom-in" data-aos-delay="400">
+      <div class="card-front">🎨 Drawing</div>
+      <div class="card-back">Black and White</div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <h2 class="text-danger mb-4 text-center">🛠️ My Works</h2>
+    <div class="row g-4 justify-content-center">
+
+      <!-- Project 1 -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-white h-100 shadow">
+          <a href="https://kin685.github.io/Activity-1/" target="_blank">
+            <img src="act1.png" class="card-img-top" alt="Inventory System">
+          </a>  
+          <div class="card-body">
+            <h5 class="card-title">Me</h5>
+            <p class="card-text">Create for my own information.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Project 2 -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-white h-100 shadow">
+          <a href="https://kin685.github.io/Activity-2//" target="_blank">
+            <img src="act2.png" class="card-img-top" alt="Game UI Design">
+          </a>
+          <div class="card-body">
+            <h5 class="card-title">Netflix Mini Website</h5>
+            <p class="card-text">Designed for my own favourite Netflix Series.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="col-md-4">
+        <div class="card bg-dark text-white h-100 shadow">
+          <a href="https://kin685.github.io/Activity-3/" target="_blank">
+            <img src="act3.png" class="card-img-top" alt="Landing Page">
+          </a>
+          <div class="card-body">
+            <h5 class="card-title">Portfolio Landing Page</h5>
+            <p class="card-text">Built a responsive personal landing page using HTML, CSS, JS, and Bootstrap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-me" id="about-me">
+  <div class="container" data-aos="fade-up">
+    <h2>About Me</h2>
+    <div class="row align-items-center">
+
+      <!-- Left: Profile Picture -->
+      <div class="col-md-4 text-center mb-4 mb-md-0">
+        <img src="pic.png" alt="Dreii" class="img-fluid rounded shadow" style="max-width: 250px;">
+      </div>
+
+      <div class="col-md-8">
+        <p>
+        Hello, my name is <strong>King Andrei Carandang</strong>, but you can call me <b>Dreii</b> for short.<br>
+        I'm from San Jose, Rosario, Batangas. I'm 20 years old. My birthday is <strong>June 30, 2005</strong>, and I am a Information Technology student at <em>Batangas State University</em>.
+        </p><br>
+        <p>
+        My hobbies include playing, watching movies, reading, coaching, sleeping, eating and exercise. Mostly i did was playing with my cousin.<br>
+        My dream is to become a chef one day.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="custom-cursor"></div>
+
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    AOS.init();
+
+    let i = 0;
+    function typeIntro() {
+      if (i < introLines.length) {
+        document.getElementById("consoleIntro").innerHTML += introLines[i] + "<br>";
+        i++;
+        setTimeout(typeIntro, 1000);
+      }
+    }
+    window.onload = typeIntro;
+
+    // Music Toggle
+    function toggleMusic() {
+      const music = document.getElementById("bgMusic");
+      music.paused ? music.play() : music.pause();
+    }
+
+    // Scroll Progress Bar
+    window.onscroll = function() {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("scrollBar").style.width = scrolled + "%";
+    };
+
+    // Particle Background
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        color: { value: "#dc3545" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5 },
+        size: { value: 3 },
+        line_linked: { enable: true, color: "#dc3545" },
+        move: { enable: true, speed: 2 }
+      }
+    });
+
+    const cursor = document.getElementById('custom-cursor');
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    // Update mouse position on move
+    window.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    // Animate cursor with trailing effect
+    function animateCursor() {
+      currentX += (mouseX - currentX) * 0.15;
+      currentY += (mouseY - currentY) * 0.15;
+  
+      cursor.style.left = currentX + 'px';
+      cursor.style.top = currentY + 'px';
+
+      requestAnimationFrame(animateCursor);
+    }
+
+    animateCursor();
+
+    // Optional: click effect on mouse down/up
+    window.addEventListener('mousedown', () => {
+      cursor.classList.add('click-effect');
+    });
+
+    window.addEventListener('mouseup', () => {
+      cursor.classList.remove('click-effect');
+    });
+
+    function triggerConfetti() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      triggerConfetti();
+    });
+
+
+
+    // Optional Voice Greeting
+    const voice = new SpeechSynthesisUtterance("Welcome to Dreii portfolio. Me and Myself Against the World.");
+    voice.pitch = 1;
+    voice.rate = 1.0;
+    voice.volume = 0.8;
+    speechSynthesis.speak(voice);
+
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        // Remove active from all links
+        navLinks.forEach(l => l.classList.remove('active'));
+
+        // Add active to the clicked link
+        link.classList.add('active');
+      });
+    });
+
+    // Theme Toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Load saved theme preference
+    if (localStorage.getItem('theme') === 'light') {
+      body.classList.add('light-theme');
+      toggleBtn.classList.replace('btn-light', 'btn-dark');
+      toggleBtn.textContent = '🌙 Dark';
+    } else {
+      toggleBtn.textContent = '☀️ Light';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('light-theme');
+
+      const isLight = body.classList.contains('light-theme');
+
+      // Update button and save preference
+      if (isLight) {
+        toggleBtn.classList.replace('btn-light', 'btn-dark');
+        toggleBtn.textContent = '🌙 Dark';
+        localStorage.setItem('theme', 'light');
+      } else {
+        toggleBtn.classList.replace('btn-dark', 'btn-light');
+        toggleBtn.textContent = '☀️ Light';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  </script>
+</body>
+</html>
